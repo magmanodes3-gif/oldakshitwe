@@ -6,7 +6,6 @@ import {
   Stars,
   Sparkles,
   Environment,
-  Html,
   Icosahedron,
   Torus,
 } from "@react-three/drei";
