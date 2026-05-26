@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import BackToTop from "@/components/BackToTop";
 import CustomCursor from "@/components/CustomCursor";
 import FlashSaleBanner from "@/components/FlashSaleBanner";
+import LoadingScreen from "@/components/LoadingScreen";
 import { useState, useEffect } from "react";
 
 const Index = lazy(() => import("./pages/Index"));
@@ -46,6 +47,21 @@ const App = () => {
     return saved !== "false";
   });
 
+  // Loading screen only shows if the page hasn't loaded within ~500ms
+  const [showLoader, setShowLoader] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return document.readyState !== "complete";
+  });
+
+  useEffect(() => {
+    if (!showLoader) return;
+    // If everything is ready quickly, hide the loader immediately
+    const fastTimer = setTimeout(() => {
+      if (document.readyState === "complete") setShowLoader(false);
+    }, 500);
+    return () => clearTimeout(fastTimer);
+  }, [showLoader]);
+
   useEffect(() => {
     const handler = (e: Event) => setCursorEnabled((e as CustomEvent).detail);
     window.addEventListener("cursor-toggle", handler);
@@ -65,6 +81,7 @@ const App = () => {
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        {showLoader && <LoadingScreen onComplete={() => setShowLoader(false)} />}
         <BrowserRouter>
           {cursorEnabled && <CustomCursor />}
           <FlashSaleBanner />
