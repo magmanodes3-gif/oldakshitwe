@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/landing/HeroSection";
+import Hero3D from "@/components/landing/Hero3D";
 import GamesSection from "@/components/landing/GamesSection";
 import FeaturesShowcase from "@/components/landing/FeaturesShowcase";
 import PricingPreview from "@/components/landing/PricingPreview";
@@ -17,7 +17,7 @@ const Index = () => {
       <SEOHead title="ZeyronCloud — Premium Game Server Hosting" description="Premium game server hosting for Minecraft, Palworld, Rust, Valheim & more. 99.99% uptime, DDoS protection, instant setup." path="/" />
       <Navbar />
       <main>
-        <HeroSection />
+        <Hero3D />
         <GamesSection />
         <FeaturesShowcase />
         <PricingPreview />
